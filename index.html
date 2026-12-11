@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jimmy Bui · Biomedical Engineering Portfolio</title>
+<meta name="claude:search" content="A clean, professional engineering portfolio for a Boston University biomedical engineering student. Visitors read short case studies of real hardware builds with challenge, role and result, open photo galleries of each build, and find skills, coursework and contact links. White and charcoal with one blue accent, like a polished résumé website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--alt:#f5f6f8;--ink:#111318;--soft:#4b5160;--muted:#717786;--line:#e3e5ea;--acc:#1e3a6e;--acc-d:#152a52;--dark:#0f1b2d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.015em;line-height:1.12;font-weight:600}
+h2{font-size:clamp(28px,3vw,38px)}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+section{padding:clamp(64px,8vw,104px) 0}
+.alt{background:var(--alt);border-block:1px solid var(--line)}
+.eyebrow{font-weight:600;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.intro{color:var(--soft);max-width:56ch;margin-top:14px}
+
+nav{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:64px;flex-wrap:wrap}
+.brand{font:700 18px "Inter Tight",sans-serif;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;color:var(--soft);padding:10px 0}
+nav a.l:hover{color:var(--ink)}
+nav a.cta{color:#fff;background:var(--acc);padding:8px 16px;border-radius:4px}
+nav a.cta:hover{background:var(--acc-d);color:#fff}
+@media(max-width:640px){nav a.l:not(.cta){display:none}}
+
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,96px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center}
+h1{font-size:clamp(44px,5.4vw,68px);letter-spacing:-.025em;font-weight:600}
+h1 span{display:block;color:var(--soft);font-weight:500;font-size:.4em;letter-spacing:-.01em;margin-top:14px}
+.lede{font-size:clamp(18px,1.5vw,20px);color:var(--soft);max-width:44ch;margin-top:24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:4px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid #c9cdd6;color:var(--ink);background:#fff;cursor:pointer;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.p:hover{background:var(--acc-d)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.stats div{padding:18px 18px 0 0}
+.stats b{display:block;font:700 18px "Inter Tight",sans-serif}
+.stats small{color:var(--muted);font-size:14px}
+.photo{margin:0;border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:var(--alt)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.photo{max-width:420px;aspect-ratio:1/1}}
+@media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}}
+
+.agrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
+.agrid p+p{margin-top:16px}
+.agrid .txt p{color:var(--soft)}
+.agrid .txt p:first-child{color:var(--ink);font-size:19px}
+.facts{margin:28px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.facts div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-weight:600}
+@media(max-width:860px){.agrid{grid-template-columns:minmax(0,1fr)}}
+
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:clamp(28px,3vw,40px)}
+.case.flip .pics{order:2}
+.pics{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:8px;min-height:clamp(320px,34vw,440px)}
+.pics button{position:relative;padding:0;border:0;border-radius:4px;overflow:hidden;cursor:zoom-in;background:var(--line)}
+.pics button:first-child{grid-row:1/3}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pics button:hover img{transform:scale(1.03)}
+.case.cad .pics button{background:#fff;border:1px solid var(--line)}
+.case.cad .pics img{object-fit:contain;padding:8px}
+.sub{font-size:20px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.exp{margin-top:32px;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.job h3{font-size:18px}
+.job .org{color:var(--soft)}
+.job time{color:var(--muted);font-size:14.5px;white-space:nowrap}
+.job p{grid-column:1/-1;color:var(--soft);font-size:15.5px;max-width:75ch}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr)}}
+.cadnote{color:var(--soft);margin:4px 0 16px}
+.cadgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cadgrid button{display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:zoom-in;overflow:hidden;text-align:left;font:inherit;color:inherit}
+.cadgrid .im{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:14px}
+.cadgrid img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .5s}
+.cadgrid button:hover img{transform:scale(1.04)}
+.cadgrid span.c{font:600 13.5px Inter,sans-serif;padding:10px 14px;border-top:1px solid var(--line);color:var(--soft)}
+@media(max-width:700px){.cadgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pics .n{position:absolute;right:10px;bottom:10px;font:600 13px Inter,sans-serif;background:#0f1b2dd9;color:#fff;border-radius:3px;padding:3px 9px}
+.meta{font-size:14px;color:var(--muted);font-weight:500}
+.case h3{font-size:clamp(22px,2.1vw,27px);margin:8px 0 12px}
+.case .sum{color:var(--soft)}
+.steps{margin:22px 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.step b{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);padding-top:3px}
+.step p{font-size:15.5px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;font-weight:500;padding:3px 9px;border-radius:3px;background:#fff;color:var(--soft);border:1px solid var(--line)}
+.link{margin-top:20px;background:none;border:0;padding:8px 0;font:600 15px Inter,sans-serif;color:var(--acc);cursor:pointer}
+.link:hover{text-decoration:underline}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.case.flip .pics{order:0}.step{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+.more{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.mini small{font-size:13px;color:var(--muted);font-weight:500}
+.mini h3{font-size:18px}
+.mini p{font-size:15px;color:var(--soft)}
+.mini .chips{margin-top:auto;padding-top:8px}
+@media(max-width:1000px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.more{grid-template-columns:minmax(0,1fr)}}
+
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.sk h3{font-size:16px;padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:14px}
+.sk ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sk li{display:flex;gap:10px;align-items:baseline;color:var(--soft)}
+.sk li::before{content:"";flex:none;width:12px;height:1px;background:var(--acc);transform:translateY(-2px)}
+@media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+
+.contact{background:var(--dark);color:#d6d9e1}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.contact h2{color:#fff;font-size:clamp(34px,4.6vw,56px)}
+.contact p{margin-top:16px;max-width:44ch}
+.links{display:grid;gap:12px}
+.links a,.links button{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:60px;padding:0 22px;border:1px solid #2a3a52;border-radius:4px;background:#14233a;color:#fff;text-decoration:none;font:600 16px Inter,sans-serif;cursor:pointer;width:100%;text-align:left;transition:border-color .2s}
+.links a:hover,.links button:hover{border-color:#9fb3d1}
+.links small{color:#a3a8b6;font-weight:400;font-size:15px;overflow-wrap:anywhere}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--dark);border-top:1px solid #2a3a52;color:#8b90a0;padding:22px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+dialog{width:min(1060px,94vw);max-height:92vh;padding:0;border:0;border-radius:6px;background:#fff;color:var(--ink);box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#111318cc}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px}
+.dhead h3{font-size:clamp(18px,2vw,24px)}
+.x{flex:none;width:44px;height:44px;border-radius:4px;border:1px solid var(--line);background:#fff;font:500 20px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.gal{position:relative;background:#0d0f13}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:center;margin:0;height:min(62vh,600px);min-width:0}
+.track img{width:100%;height:100%;object-fit:contain}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#ffffffe6;color:var(--ink);font:600 18px Inter,sans-serif;cursor:pointer}
+.gbtn.p{left:14px}.gbtn.n{right:14px}
+.gcount{position:absolute;right:16px;top:14px;font-size:13px;font-weight:600;background:#111318cc;color:#fff;padding:4px 10px;border-radius:6px}
+.cap{padding:14px 20px 18px;color:var(--soft);font-size:15px}
+
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">Jimmy Bui</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#work">Projects</a>
+  <a class="l" href="#experience">Experience</a>
+  <a class="l" href="#skills">Skills</a>
+  <a class="l cta" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hgrid">
+  <div>
+    <p class="eyebrow">Biomedical Engineering · Boston University</p>
+    <h1>Jimmy Bui<span>Hands-on engineer focused on medical devices.</span></h1>
+    <p class="lede">I take designs from CAD to working hardware: 3D-printed and laser-cut enclosures, Arduino-driven sensors and motors, and the testing that proves they work.</p>
+    <div class="btns">
+      <a class="btn p" href="#work">View projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/jimmy-bui-" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/jimmers-ux" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="stats">
+      <div><b>B.S. BME</b><small>Class of 2029</small></div>
+      <div><b>Boston, MA</b><small>Based at BU</small></div>
+      <div><b>Summer 2027</b><small>Open to internships and co-ops</small></div>
+    </div>
+  </div>
+  <figure class="photo"><img src="img/jimmy-portrait.jpg" alt="Jimmy Bui in a blue suit" width="900" height="1125"></figure>
+</div></header>
+
+<section class="alt" id="about"><div class="wrap agrid">
+  <div>
+    <p class="eyebrow">About</p>
+    <h2>Engineering student, builder and teammate.</h2>
+  </div>
+  <div class="txt">
+    <p>I'm a sophomore in Biomedical Engineering at Boston University, working toward a career in medical devices and biomaterials.</p>
+    <p>Science Olympiad in Liverpool, New York got me into designing and testing on a deadline. At BU I've built a temperature-sensing enclosure in EK 131 and worked on actuation for a search-and-rescue optical communicator in EK 210.</p>
+    <p>Outside the classroom I lead outreach for BU Student Government's Environmental Affairs committee, compete in Engineers Without Borders design challenges, and row and paddle dragon boat.</p>
+    <dl class="facts">
+      <div><dt>Degree</dt><dd>B.S. Biomedical Engineering</dd></div>
+      <div><dt>Expected graduation</dt><dd>May 2029</dd></div>
+      <div><dt>Interests</dt><dd>Medical devices, biomaterials</dd></div>
+      <div><dt>Languages</dt><dd>English, Vietnamese</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <p class="eyebrow">Projects</p>
+  <h2>Selected work</h2>
+  <p class="intro">Hardware I've designed, built and tested. Select a photo to see the full build.</p>
+  <div id="cases"></div>
+  <h3 class="sub">CAD in Onshape</h3>
+  <p class="cadnote">Models and drawings I built for the EK 210 communicator.</p>
+  <div class="cadgrid" id="cadgrid"></div>
+  <h3 class="sub">Additional work</h3>
+  <div class="more" id="more"></div>
+</div></section>
+
+<section class="alt" id="experience"><div class="wrap">
+  <p class="eyebrow">Experience</p>
+  <h2>Leadership and service</h2>
+  <div class="exp">
+    <div class="job"><div><h3>Head of Outreach, Environmental Affairs</h3><div class="org">Boston University Student Government</div></div><time>Jan 2026 – Present</time><p>Lead outreach for the Environmental Affairs committee, connecting students with campus sustainability initiatives.</p></div>
+    <div class="job"><div><h3>Design-a-thon competitor</h3><div class="org">Engineers Without Borders, Boston University</div></div><time>Sep 2025 – Present</time><p>Compete in timed design challenges; contributed CAD and the sensor-housing concept for the E.D.E.N. wildfire-detection drone.</p></div>
+    <div class="job"><div><h3>Senior Class Vice President</h3><div class="org">Liverpool High School, Liverpool, NY</div></div><time>Jan 2024 – Jul 2025</time><p>Helped plan class events and represented the senior class to school administration.</p></div>
+    <div class="job"><div><h3>Sunday School Teacher</h3><div class="org">Our Lady of Pompei</div></div><time>Sep 2023 – Apr 2025</time><p>Taught weekly classes for young students.</p></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <p class="eyebrow">Skills</p>
+  <h2>Tools and techniques</h2>
+  <div class="sgrid" id="sgrid"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap cgrid">
+  <div>
+    <h2>Get in touch</h2>
+    <p>I'm seeking summer 2027 internships, co-ops and research positions in medical devices in the Boston area.</p>
+  </div>
+  <div class="links">
+    <button type="button" id="copy"><span>Email</span><small id="mail">jimqbui@bu.edu</small></button>
+    <a href="https://www.linkedin.com/in/jimmy-bui-" target="_blank" rel="noopener"><span>LinkedIn</span><small>linkedin.com/in/jimmy-bui-</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Jimmy Bui</span><span>Boston, MA</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dtitle">
+  <div class="dhead"><h3 id="dtitle"></h3><button class="x" type="button" id="dclose" aria-label="Close">×</button></div>
+  <div class="gal">
+    <div class="track" id="track" tabindex="0" aria-label="Project photos"></div>
+    <button class="gbtn p" type="button" id="prev" aria-label="Previous photo">←</button>
+    <button class="gbtn n" type="button" id="next" aria-label="Next photo">→</button>
+    <span class="gcount" id="gcount"></span>
+  </div>
+  <p class="cap" id="cap"></p>
+</dialog>
+
+<script>
+{
+const P=[
+{id:'ek210',meta:'EK 210 Engineering Design · Fall 2026 · Team of 4',t:'Search and rescue optical communicator',
+ sum:'A beacon and base station that communicate over infrared. The beacon sends a typed message from a ring of IR transmitters; the base station locates it with a scanning receiver and reads it.',
+ steps:[['Challenge','Aim an IR receiver at a beacon whose position is unknown, then decode its message.'],['My role','Actuation lead. Compared a servo and a stepper on an Arduino, then selected a servo that sweeps ±45° to locate the beacon in the final build.'],['Also','Created glass-box function diagrams for both units and revised them when the team selected a 38 kHz IR receiver.']],
+ chips:['Arduino','Servo and stepper motors','38 kHz IR','Laser cutting','Function diagrams'],
+ pics:[['beacon-1','Beacon: 3D-printed ring of IR transmitters on a laser-cut enclosure'],['base-1','Base station: IR receiver mounted on a servo that sweeps ±45°'],['beacon-ring','Top view of the IR transmitter ring'],['beacon-keypad','Keypad for entering the message'],['base-2','Base station wiring to the servo-mounted receiver'],['base-inside','Base station internals: Arduino, servo and power'],['beacon-inside','Beacon internals: wiring to the transmitter ring'],['beacon-3','Beacon with battery pack'],['base-4','Completed base station']]},
+{id:'ek131',flip:1,meta:'EK 131 · 2025 · Individual project',t:'Temperature-sensing enclosure',
+ sum:'A 3D-printed enclosure that monitors its internal temperature, displays it on an LCD and triggers an alarm outside a set range.',
+ steps:[['Challenge','Build an enclosure that monitors itself and alerts below 75°F or above 85°F.'],['My role','Modeled the enclosure in Onshape, 3D printed the full build, and integrated an Arduino with a temperature sensor, LCD, switch, LED and buzzer.'],['Result','Worked on the first test. Routing the wiring inside the enclosure was the main challenge.']],
+ chips:['Onshape','3D printing','Arduino','Temperature sensing','LCD'],
+ pics:[['enclosure-lcd','Completed enclosure reading 78.4°F'],['enclosure-wiring','Internals: Arduino, breadboard and LCD wiring'],['enclosure-open','Powered on with status LEDs'],['enclosure-lcd-2','Second reading: 72.2°F']]}
+,{id:'eden',cad:1,meta:'Engineers Without Borders Design-a-thon · 12 hours · Team of 4',t:'E.D.E.N. wildfire-detection drone',
+ sum:'Our response to the January 2025 LA wildfires: heat-resistant, sensor-equipped drones that spot smoke and hot spots early and relay alerts over an offline mesh network when cell service fails.',
+ steps:[['Challenge','Design a way to improve wildfire prevention or emergency response, then pitch it to judges in 12 hours.'],['My role','Sketched and CAD-modeled a heat-resistant sensor housing built to survive direct flame, so the detection network keeps working in extreme conditions.'],['Design','IR camera, smoke, temperature and humidity sensors feed a microcontroller that sets alert thresholds; drones form a self-healing LoRa mesh. Materials were chosen for heat: titanium/carbon-fiber frame, PEEK enclosure, sapphire sensor window, LiFePO₄ battery.']],
+ chips:['CAD','Concept design','Sensor system','Mesh networking','Material selection','Pitching'],
+ pics:[['eden-render','Team drone concept model'],['eden-drawing','Drawing of the drone layout'],['eden-code','Prototype code for the temperature-alert logic'],['eden-slide','Design overview slide from our pitch']]}];
+const M=[
+['MATLAB','ECG signal analysis','Detected R peaks in raw ECG data, computed R–R intervals and heart rate, and ran statistical tests.',['Signal processing','Statistics']],
+['MATLAB · Team project','Fitness tracker data analysis','Visualization lead: turned wearable activity data into clear figures.',['Data visualization']],
+['BE 209 Lab','Bacterial growth and GFP expression','Plate-reader experiments measuring optical density alongside GFP fluorescence.',['Plate reader','GFP']]
+];
+const S=[['CAD and fabrication',['SolidWorks','Onshape','3D printing','Laser cutting','Rapid prototyping']],['Electronics and programming',['Arduino (C++)','Servo and stepper control','IR sensing','MATLAB','Python']],['Lab and coursework',['Plate-reader assays','GFP fluorescence','Sterile technique','Engineering Design (EK 210)','Programming for Engineers (EK 125)']]];
+const $=id=>document.getElementById(id);
+const C={id:'cad',t:'CAD in Onshape · EK 210',pics:[['cad-beacon-asm','Beacon assembly: finger-jointed laser-cut box, lid opening for the IR ring'],['cad-base-asm','Base station assembly: lid slot for the servo-mounted receiver'],['cad-beacon-housing','Beacon housing: lid off, showing the panel cutouts'],['cad-sensor-mount','Sensor mount: bracket with slotted mounting holes'],['cad-arduino-tray','Arduino tray: standoffs and vent slots'],['cad-tray-drawing','Arduino tray drawing: dimensioned in mm, scale 1:1']]};
+$('cadgrid').innerHTML=C.pics.map((x,i)=>`<button type="button" data-id="cad" data-i="${i}" aria-label="Open: ${x[1]}"><span class="im"><img src="img/${x[0]}.jpg" alt="${x[1]}" loading="lazy"></span><span class="c">${x[1].split(':')[0]}</span></button>`).join('');
+$('cases').innerHTML=P.map(p=>`<article class="case${p.flip?' flip':''}${p.cad?' cad':''}">
+<div class="pics">${p.pics.slice(0,3).map((x,i)=>`<button type="button" data-id="${p.id}" data-i="${i}" aria-label="Open photo: ${x[1]}"><img src="img/${x[0]}.jpg" alt="${x[1]}" loading="lazy">${i===2?`<span class="n">+${p.pics.length-3} photos</span>`:''}</button>`).join('')}</div>
+<div><p class="meta">${p.meta}</p><h3>${p.t}</h3><p class="sum">${p.sum}</p>
+<div class="steps">${p.steps.map(s=>`<div class="step"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}</div>
+<div class="chips">${p.chips.map(c=>`<span>${c}</span>`).join('')}</div>
+<button type="button" class="link" data-id="${p.id}" data-i="0">View all ${p.pics.length} photos</button></div></article>`).join('');
+$('more').innerHTML=M.map(m=>`<div class="mini"><small>${m[0]}</small><h3>${m[1]}</h3><p>${m[2]}</p><div class="chips">${m[3].map(c=>`<span>${c}</span>`).join('')}</div></div>`).join('');
+$('sgrid').innerHTML=S.map(s=>`<div class="sk"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const dlg=$('dlg'),track=$('track');let cur=null,idx=0;
+const go=i=>{const n=cur.pics.length;idx=(i+n)%n;track.scrollTo({left:idx*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+const sync=()=>{if(!cur)return;idx=Math.max(0,Math.min(cur.pics.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));$('gcount').textContent=(idx+1)+' / '+cur.pics.length;$('cap').textContent=cur.pics[idx][1];};
+const open=(id,i)=>{cur=id==='cad'?C:P.find(p=>p.id===id);if(!cur)return;$('dtitle').textContent=cur.t;track.innerHTML=cur.pics.map(p=>`<figure><img src="img/${p[0]}.jpg" alt="${p[1]}"></figure>`).join('');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');requestAnimationFrame(()=>{track.scrollLeft=i*track.clientWidth;sync();track.focus();});};
+$('cases').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id,+b.dataset.i||0);});
+$('cadgrid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id,+b.dataset.i||0);});
+track.addEventListener('scroll',()=>requestAnimationFrame(sync));
+$('prev').addEventListener('click',()=>go(idx-1));
+$('next').addEventListener('click',()=>go(idx+1));
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1);}if(e.key==='ArrowRight'){e.preventDefault();go(idx+1);}});
+$('dclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+
+$('copy').addEventListener('click',async()=>{const m=$('mail'),v='jimqbui@bu.edu';try{await navigator.clipboard.writeText(v);m.textContent='Copied';}catch(err){m.textContent=v;}setTimeout(()=>m.textContent=v,1800);});
+}
+</script>
+</body>
+</html>
